@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Task Manager</h1>
+            <div class="header-actions">
+                <button id="theme-toggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle between dark and light theme">🌙</button>
+                <button id="download-btn" class="download-btn" title="Download tasks as text file">📥 Download Tasks</button>
+            </div>
+        </header>
+        <main>
+            <div class="input-area">
+                <input type="text" id="task-input" placeholder="Add a new task..." maxlength="100">
+                <select id="task-priority">
+                    <option value="low">Low Priority</option>
+                    <option value="medium" selected>Medium Priority</option>
+                    <option value="high">High Priority</option>
+                </select>
+                <select id="task-category">
+                    <option value="work">Work</option>
+                    <option value="personal" selected>Personal</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="health">Health</option>
+                </select>
+                <input type="date" id="task-due-date">
+                <button id="add-task-btn">Add Task</button>
+            </div>
+            <div class="filter-bar">
+                <div class="status-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+                <div class="category-filters">
+                    <button class="category-btn active" data-category="all">All Categories</button>
+                    <button class="category-btn" data-category="work">Work</button>
+                    <button class="category-btn" data-category="personal">Personal</button>
+                    <button class="category-btn" data-category="shopping">Shopping</button>
+                    <button class="category-btn" data-category="health">Health</button>
+                </div>
+            </div>
+            <div class="task-counter">
+                <span id="task-count">0 tasks remaining</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search tasks...">
+                <button id="clear-search" class="clear-btn" title="Clear search">×</button>
+            </div>
+            <ul id="task-list" class="task-list">
+                <!-- Tasks will be added here -->
+            </ul>
+            <div id="empty-state" class="empty-state">
+                <p>No tasks yet. Add one above to get started!</p>
+            </div>
+        </main>
+        <button id="help-btn" class="help-btn" title="Show keyboard shortcuts">?</button>
+        
+        <!-- Help Overlay -->
+        <div id="help-overlay" class="help-overlay">
+            <div class="help-content">
+                <h3>Keyboard Shortcuts</h3>
+                <div class="shortcuts-list">
+                    <div class="shortcut-item">
+                        <kbd>Ctrl</kbd> + <kbd>N</kbd>
+                        <span>Focus new task input</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl</kbd> + <kbd>F</kbd>
+                        <span>Focus search input</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Esc</kbd>
+                        <span>Clear all filters</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>?</kbd>
+                        <span>Show/hide this help</span>
+                    </div>
+                </div>
+                <button id="close-help" class="close-help-btn">Close</button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
